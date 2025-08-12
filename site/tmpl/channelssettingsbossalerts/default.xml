@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="COM_WHATSAPP_CHANNELS_SETTINGS_TITLE_LIST_VIEW_CHANNELSSETTINGSBOSSALERTS" option="View">
+        <message>
+                        <![CDATA[COM_WHATSAPP_CHANNELS_SETTINGS_TITLE_LIST_VIEW_CHANNELSSETTINGSBOSSALERTS_DESC]]>
+        </message>
+	</layout>
+	
+</metadata>
