@@ -44,7 +44,30 @@ class ChannelssettingsbossalertTable extends Table implements VersionableTableIn
      */
     protected $_supportNullValue = true;
 
-	
+	/**
+	 * Check if a field is unique
+	 *
+	 * @param   string  $field  Name of the field
+	 *
+	 * @return bool True if unique
+	 */
+	private function isUnique ($field)
+	{
+		$db = $this->_db;
+		$query = $db->getQuery(true);
+
+		$query
+			->select($db->quoteName($field))
+			->from($db->quoteName($this->_tbl))
+			->where($db->quoteName($field) . ' = ' . $db->quote($this->$field))
+			->where($db->quoteName('id') . ' <> ' . (int) $this->{$this->_tbl_key});
+
+		$db->setQuery($query);
+		$db->execute();
+
+		return ($db->getNumRows() == 0) ? true : false;
+	}
+
 	/**
 	 * Constructor
 	 *
@@ -104,6 +127,30 @@ class ChannelssettingsbossalertTable extends Table implements VersionableTableIn
 		if ($task == 'apply' || $task == 'save')
 		{
 			$array['modified_by'] = Factory::getUser()->id;
+		}
+
+		// Support for checkbox field: receivebookingnotification
+		if (!isset($array['receivebookingnotification']))
+		{
+			$array['receivebookingnotification'] = 0;
+		}
+
+		// Support for checkbox field: receivenewleadnotification
+		if (!isset($array['receivenewleadnotification']))
+		{
+			$array['receivenewleadnotification'] = 0;
+		}
+
+		// Support for checkbox field: receiveratelimiterrornotification
+		if (!isset($array['receiveratelimiterrornotification']))
+		{
+			$array['receiveratelimiterrornotification'] = 0;
+		}
+
+		// Support for checkbox field: bossalertisresponse
+		if (!isset($array['bossalertisresponse']))
+		{
+			$array['bossalertisresponse'] = 0;
 		}
 
 		if (isset($array['params']) && is_array($array['params']))
@@ -210,6 +257,11 @@ class ChannelssettingsbossalertTable extends Table implements VersionableTableIn
 			$this->ordering = self::getNextOrder();
 		}
 		
+		// Check if channel is unique
+		if (!$this->isUnique('channel'))
+		{
+			throw new \Exception(Text::sprintf('COM_WHATSAPP_CHANNELS_SETTINGS_CHANNELSSETTINGSBOSSALERT_CHANNEL_UNIQUE_ERROR','channel',$this->channel));
+		}
 		
 
 		return parent::check();

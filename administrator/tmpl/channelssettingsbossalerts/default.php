@@ -72,6 +72,18 @@ if (!empty($saveOrder))
 						<?php echo HTMLHelper::_('searchtools.sort', 'JSTATUS', 'a.state', $listDirn, $listOrder); ?>
 					</th>
 						
+						<th class='left'>
+							<?php echo HTMLHelper::_('searchtools.sort',  'COM_WHATSAPP_CHANNELS_SETTINGS_CHANNELSSETTINGSBOSSALERTS_RECEIVEBOOKINGNOTIFICATION', 'a.receivebookingnotification', $listDirn, $listOrder); ?>
+						</th>
+						<th class='left'>
+							<?php echo HTMLHelper::_('searchtools.sort',  'COM_WHATSAPP_CHANNELS_SETTINGS_CHANNELSSETTINGSBOSSALERTS_RECEIVENEWLEADNOTIFICATION', 'a.receivenewleadnotification', $listDirn, $listOrder); ?>
+						</th>
+						<th class='left'>
+							<?php echo HTMLHelper::_('searchtools.sort',  'COM_WHATSAPP_CHANNELS_SETTINGS_CHANNELSSETTINGSBOSSALERTS_RECEIVERATELIMITERRORNOTIFICATION', 'a.receiveratelimiterrornotification', $listDirn, $listOrder); ?>
+						</th>
+						<th class='left'>
+							<?php echo HTMLHelper::_('searchtools.sort',  'COM_WHATSAPP_CHANNELS_SETTINGS_CHANNELSSETTINGSBOSSALERTS_BOSSALERTISRESPONSE', 'a.bossalertisresponse', $listDirn, $listOrder); ?>
+						</th>
 						
 					<th scope="col" class="w-3 d-none d-lg-table-cell" >
 
@@ -131,6 +143,18 @@ if (!empty($saveOrder))
 								<?php echo HTMLHelper::_('jgrid.published', $item->state, $i, 'channelssettingsbossalerts.', $canChange, 'cb'); ?>
 							</td>
 							
+							<td>
+								<?php echo $item->receivebookingnotification; ?>
+							</td>
+							<td>
+								<?php echo $item->receivenewleadnotification; ?>
+							</td>
+							<td>
+								<?php echo $item->receiveratelimiterrornotification; ?>
+							</td>
+							<td>
+								<?php echo $item->bossalertisresponse; ?>
+							</td>
 							
 							<td class="d-none d-lg-table-cell">
 							<?php echo $item->id; ?>

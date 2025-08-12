@@ -27,6 +27,17 @@ HTMLHelper::_('bootstrap.tooltip');
 	method="post" enctype="multipart/form-data" name="adminForm" id="channelssettingsbossalert-form" class="form-validate form-horizontal">
 
 	
+	<?php echo HTMLHelper::_('uitab.startTabSet', 'myTab', array('active' => 'channelssettingsbossalert')); ?>
+	<?php echo HTMLHelper::_('uitab.addTab', 'myTab', 'channelssettingsbossalert', Text::_('COM_WHATSAPP_CHANNELS_SETTINGS_TAB_CHANNELSSETTINGSBOSSALERT', true)); ?>
+	<div class="row-fluid">
+		<div class="col-md-12 form-horizontal">
+			<fieldset class="adminform">
+				<legend><?php echo Text::_('COM_WHATSAPP_CHANNELS_SETTINGS_FIELDSET_CHANNELSSETTINGSBOSSALERT'); ?></legend>
+				<?php echo $this->form->renderField('receivebookingnotification'); ?>
+				<?php echo $this->form->renderField('receivenewleadnotification'); ?>
+				<?php echo $this->form->renderField('receiveratelimiterrornotification'); ?>
+				<?php echo $this->form->renderField('bossalertisresponse'); ?>
+				<?php echo $this->form->renderField('channel'); ?>
 			</fieldset>
 		</div>
 	</div>

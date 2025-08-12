@@ -8,5 +8,10 @@
     <field field_name="checked_out_time" field_type="DATETIME" description=""/>
     <field field_name="created_by" field_type="INT" field_length="11" index="index" description=""/>
     <field field_name="modified_by" field_type="INT" field_length="11" index="index" description=""/>
+    <field field_name="receivebookingnotification" field_type="VARCHAR" field_length="255" description=""/>
+    <field field_name="receivenewleadnotification" field_type="VARCHAR" field_length="255" description=""/>
+    <field field_name="receiveratelimiterrornotification" field_type="VARCHAR" field_length="255" description=""/>
+    <field field_name="bossalertisresponse" field_type="VARCHAR" field_length="255" description=""/>
+    <field field_name="channel" field_type="VARCHAR" field_length="255" description=""/>
   </table>
 </component>

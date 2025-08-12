@@ -45,6 +45,11 @@ class ChannelssettingsbossalertsModel extends ListModel
 				'ordering', 'a.ordering',
 				'created_by', 'a.created_by',
 				'modified_by', 'a.modified_by',
+				'receivebookingnotification', 'a.receivebookingnotification',
+				'receivenewleadnotification', 'a.receivenewleadnotification',
+				'receiveratelimiterrornotification', 'a.receiveratelimiterrornotification',
+				'bossalertisresponse', 'a.bossalertisresponse',
+				'channel', 'a.channel',
 			);
 		}
 

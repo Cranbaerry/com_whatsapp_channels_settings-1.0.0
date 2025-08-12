@@ -166,6 +166,10 @@ class HtmlView extends BaseHtmlView
 			'a.`id`' => Text::_('JGRID_HEADING_ID'),
 			'a.`state`' => Text::_('JSTATUS'),
 			'a.`ordering`' => Text::_('JGRID_HEADING_ORDERING'),
+			'a.`receivebookingnotification`' => Text::_('COM_WHATSAPP_CHANNELS_SETTINGS_CHANNELSSETTINGSBOSSALERTS_RECEIVEBOOKINGNOTIFICATION'),
+			'a.`receivenewleadnotification`' => Text::_('COM_WHATSAPP_CHANNELS_SETTINGS_CHANNELSSETTINGSBOSSALERTS_RECEIVENEWLEADNOTIFICATION'),
+			'a.`receiveratelimiterrornotification`' => Text::_('COM_WHATSAPP_CHANNELS_SETTINGS_CHANNELSSETTINGSBOSSALERTS_RECEIVERATELIMITERRORNOTIFICATION'),
+			'a.`bossalertisresponse`' => Text::_('COM_WHATSAPP_CHANNELS_SETTINGS_CHANNELSSETTINGSBOSSALERTS_BOSSALERTISRESPONSE'),
 		);
 	}
 

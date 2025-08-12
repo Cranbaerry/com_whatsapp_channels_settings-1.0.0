@@ -7,6 +7,11 @@ CREATE TABLE IF NOT EXISTS `#__whatsapp_channels_settings_bossalerts` (
 `checked_out_time` DATETIME NULL  DEFAULT NULL ,
 `created_by` INT(11)  NULL  DEFAULT 0,
 `modified_by` INT(11)  NULL  DEFAULT 0,
+`receivebookingnotification` VARCHAR(255)  NOT NULL ,
+`receivenewleadnotification` VARCHAR(255)  NOT NULL ,
+`receiveratelimiterrornotification` VARCHAR(255)  NOT NULL ,
+`bossalertisresponse` VARCHAR(255)  NOT NULL ,
+`channel` VARCHAR(255)  NOT NULL ,
 PRIMARY KEY (`id`)
 ,KEY `idx_state` (`state`)
 ,KEY `idx_checked_out` (`checked_out`)

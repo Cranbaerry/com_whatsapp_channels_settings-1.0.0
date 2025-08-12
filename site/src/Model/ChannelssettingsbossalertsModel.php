@@ -47,6 +47,11 @@ class ChannelssettingsbossalertsModel extends ListModel
 				'ordering', 'a.ordering',
 				'created_by', 'a.created_by',
 				'modified_by', 'a.modified_by',
+				'receivebookingnotification', 'a.receivebookingnotification',
+				'receivenewleadnotification', 'a.receivenewleadnotification',
+				'receiveratelimiterrornotification', 'a.receiveratelimiterrornotification',
+				'bossalertisresponse', 'a.bossalertisresponse',
+				'channel', 'a.channel',
 			);
 		}
 
@@ -114,6 +119,12 @@ class ChannelssettingsbossalertsModel extends ListModel
 		$context = $this->getUserStateFromRequest($this->context.'.filter.search', 'filter_search');
 		$this->setState('filter.search', $context);
 
+		// Channel filter (custom)
+		$channelFilter = Factory::getApplication()->input->get('filter_channel', '', 'string');
+		if ($channelFilter !== '') {
+			$this->setState('filter.channel', $channelFilter);
+		}
+
 		// Split context into component and optional section
 		if (!empty($context))
 		{
@@ -169,6 +180,12 @@ class ChannelssettingsbossalertsModel extends ListModel
 		else
 		{
 			$query->where('(a.state IN (0, 1))');
+		}
+
+		// Apply channel filter if set
+		$channelFilter = $this->getState('filter.channel');
+		if (!empty($channelFilter)) {
+			$query->where('a.channel = ' . $db->quote($channelFilter));
 		}
 
 			// Filter by search in title
